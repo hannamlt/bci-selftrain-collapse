@@ -1,0 +1,8 @@
+windowed pseudo-labels (consistent)
+  seed 0: R^2 sessions 1/5/10/14 = 0.89 / 0.57 / 0.37 / 0.22; output variance vs frozen, session 14 = 0.28
+  seed 1: R^2 sessions 1/5/10/14 = 0.88 / 0.54 / 0.39 / 0.29; output variance vs frozen, session 14 = 0.42
+  seed 2: R^2 sessions 1/5/10/14 = 0.87 / 0.59 / 0.43 / 0.24; output variance vs frozen, session 14 = 0.26
+continuous pseudo-labels (mismatched)
+  seed 0: R^2 sessions 1/5/10/14 = 0.91 / 0.45 / -12.19 / -1526.36; output variance vs frozen, session 14 = 6.75
+  seed 1: R^2 sessions 1/5/10/14 = 0.89 / 0.55 / -1.25 / -59.93; output variance vs frozen, session 14 = 17.93
+  seed 2: R^2 sessions 1/5/10/14 = 0.88 / 0.75 / -0.59 / -15.25; output variance vs frozen, session 14 = 11.38
