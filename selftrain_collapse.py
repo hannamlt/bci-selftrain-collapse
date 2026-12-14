@@ -91,25 +91,27 @@ def corr(a, b):
     return np.mean([np.corrcoef(a[:, d], b[:, d])[0, 1] for d in range(a.shape[1])])
 
 
-def run(seed, K):
+def run(seed, K, sessions=None):
+    """sessions: optional list of (X, Y) per session (e.g. real data); simulated if None."""
     rng = np.random.default_rng(seed)
-    units = new_units(N_UNITS, rng)
-    sessions = []
-    for s in range(N_SESSIONS):
-        if s > 0:
-            units = drift(units, rng)
-        sessions.append(record(units, T, rng))
+    if sessions is None:
+        units = new_units(N_UNITS, rng)
+        sessions = []
+        for s in range(N_SESSIONS):
+            if s > 0:
+                units = drift(units, rng)
+            sessions.append(record(units, T, rng))
 
     X0, Y0 = sessions[0]
     W0 = ridge(X0, Y0)
     W = {k: W0.copy() for k in STRATS}
     pseudo_bank = []                     # (X, pseudo-labels) for fixed_budget
-    h = T // 2
     scores = {k: [] for k in STRATS}
     var_ratio = {k: [] for k in STRATS}
 
-    for s in range(1, N_SESSIONS):
+    for s in range(1, len(sessions)):
         X, Y = sessions[s]
+        h = len(X) // 2
         Xtr, Ytr, Xev, Yev = X[:h], Y[:h], X[h:], Y[h:]
         ref = Xtr @ W0                    # frozen decoder output (label-free anchor)
 
@@ -127,7 +129,7 @@ def run(seed, K):
             bank = pseudo_bank + [(Xtr, pl)]
             Xp = np.vstack([b[0] for b in bank])
             Yp = np.vstack([b[1] for b in bank])
-            n = h // 2
+            n = min(h // 2, len(X0), len(Xp))
             i0 = rng.choice(len(X0), n, replace=False)
             ip = rng.choice(len(Xp), n, replace=False)
             W["fixed_budget"] = ridge(np.vstack([X0[i0], Xp[ip]]),

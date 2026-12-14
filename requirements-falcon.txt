@@ -1,0 +1,3 @@
+-r requirements.txt
+falcon-challenge>=1.0
+dandi
