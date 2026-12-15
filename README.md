@@ -8,7 +8,7 @@ Simulations of what happens when a brain-computer interface decoder keeps updati
 
 Neural recordings drift from day to day, so BCI decoders need recalibration. Recalibrating with labeled data interrupts the user. A natural alternative is to let the decoder update itself on unlabeled data from everyday use, and foundation-model approaches to BCI are moving in this direction.
 
-A model that retrains on its own outputs is exactly the setting where **model collapse** happens. In my NeurIPS 2026 workshop paper (*Feature Selective Model Collapse in Stable Diffusion: Total Replacement versus Fixed-Budget Training*), I studied this loop in generative models. Here I apply the same two training protocols to neural decoders.
+A model that retrains on its own outputs is exactly the setting where **model collapse** happens, a failure mode mostly studied in generative models. Here I apply two training protocols from that setting, total replacement and fixed-budget accumulation, to neural decoders.
 
 **Question:** in a self-updating decoder, what keeps the loop from collapsing, and can you detect collapse without labels?
 
@@ -76,7 +76,7 @@ Mean decoding R², 3 seeds (frozen 0.696, oracle 0.936):
 What changes with a nonlinear decoder:
 
 1. **Even one round hurts** (0.662 vs 0.696 frozen), whereas one round helped the linear decoder.
-2. **Collapse is selective.** Some movement directions lose their gain almost entirely while others are kept. This mirrors the feature-selective collapse in my diffusion paper, where some features vanish before others.
+2. **Collapse is selective.** Some movement directions lose their gain almost entirely while others are kept, similar to the feature-selective collapse seen in generative models.
 3. **The safeguards no longer hold.** Fixed-budget accumulation and the label-free guard both fall below the frozen decoder at 5 and 20 rounds. The guard only checks global output variance and correlation, and a selective collapse can pass both checks; its direction spread grows to 0.56 at 20 rounds.
 4. **Long self-training can tip into divergence**: 3 of 42 session evaluations at 20 rounds had output variance above 3x the frozen decoder's.
 
